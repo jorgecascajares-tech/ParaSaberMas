@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Saber Más — Digitalización en Hostelería</title>
+  <meta name="description" content="Recursos, referencias y documentación para profundizar en la digitalización de la hostelería." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #000000;
+      --surface:   #0d0d0d;
+      --surface2:  #141414;
+      --border:    #1e1e1e;
+      --border2:   #2a2a2a;
+      --gold:      #C9A84C;
+      --gold-lt:   #E2C97E;
+      --gold-dk:   #8E6E28;
+      --gold-bg:   rgba(201,168,76,.07);
+      --gold-bg2:  rgba(201,168,76,.13);
+      --text:      #F0EDE8;
+      --muted:     #666;
+      --muted2:    #444;
+      --sidebar-w: 260px;
+      --radius:    10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 100;
+      transition: transform .3s ease;
+    }
+
+    .sidebar-brand {
+      padding: 32px 24px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-brand .label {
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .sidebar-brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .sidebar-brand h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .sidebar-brand p {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .sidebar-nav {
+      padding: 20px 0;
+      flex: 1;
+    }
+    .nav-group-label {
+      font-size: .6rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      padding: 18px 24px 6px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 24px;
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: all .18s;
+    }
+    .nav-link .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--muted2);
+      flex-shrink: 0;
+      transition: background .18s;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--gold-bg);
+      border-left-color: var(--gold-dk);
+    }
+    .nav-link:hover .dot { background: var(--gold-dk); }
+    .nav-link.active {
+      color: var(--gold);
+      background: var(--gold-bg2);
+      border-left-color: var(--gold);
+    }
+    .nav-link.active .dot { background: var(--gold); }
+
+    .sidebar-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+      font-size: .68rem;
+      color: var(--muted2);
+      line-height: 1.5;
+    }
+
+    /* ─── HAMBURGER ─── */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 16px; left: 16px;
+      z-index: 200;
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      width: 40px; height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      display: block;
+      width: 18px; height: 1.5px;
+      background: var(--gold);
+      transition: all .2s;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.7);
+      z-index: 90;
+    }
+
+    /* ─── MAIN ─── */
+    .main {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+    }
+
+    /* ─── PAGE HERO ─── */
+    .hero {
+      padding: 64px 56px 52px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 400px; height: 300px;
+      background: radial-gradient(ellipse, rgba(201,168,76,.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero .eyebrow {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .hero h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero h2 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero p {
+      font-size: .95rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    /* ─── CONTENT AREA ─── */
+    .content {
+      padding: 0 56px 80px;
+    }
+
+    /* ─── SECTION ─── */
+    .section {
+      padding-top: 64px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .section-tag {
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 4px;
+      padding: 2px 8px;
+    }
+
+    /* ─── CARD GRID ─── */
+    .grid { display: grid; gap: 24px; }
+    .grid-2 { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    .grid-1 { grid-template-columns: 1fr; }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .card:hover {
+      border-color: var(--gold-dk);
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    }
+    .card-body {
+      padding: 24px;
+    }
+    .card-label {
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .card-body h4 {
+      font-size: .92rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .card-body p {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .card-footer {
+      padding: 0 24px 20px;
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--gold);
+      text-decoration: none;
+      padding: 7px 14px;
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 6px;
+      transition: all .2s;
+    }
+    .link-btn:hover {
+      background: var(--gold-bg2);
+      border-color: var(--gold);
+    }
+    .link-btn svg { flex-shrink: 0; }
+
+    /* ─── VIDEO EMBED ─── */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .video-card:hover {
+      border-color: var(--gold-dk);
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    }
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      background: #050505;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+    .video-info {
+      padding: 20px 22px 22px;
+      border-top: 1px solid var(--border);
+    }
+    .video-info .video-label {
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .video-info h4 {
+      font-size: .9rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .video-info p {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ─── PODCAST EMBED ─── */
+    .podcast-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .podcast-card:hover { border-color: var(--gold-dk); }
+    .podcast-embed {
+      background: #050505;
+    }
+    .podcast-embed iframe {
+      display: block;
+      width: 100%;
+      border: none;
+    }
+    .podcast-info {
+      padding: 20px 22px 22px;
+      border-top: 1px solid var(--border);
+    }
+    .podcast-info .podcast-label {
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .podcast-info h4 {
+      font-size: .9rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .podcast-info p {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ─── READING CARD (books + reports) ─── */
+    .reading-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .reading-card:hover {
+      border-color: var(--gold-dk);
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    }
+    .reading-icon {
+      width: 46px; height: 56px;
+      background: var(--gold-bg);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .reading-icon svg { color: var(--gold); }
+    .reading-body { flex: 1; }
+    .reading-body .reading-label {
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .reading-body h4 {
+      font-size: .92rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .reading-body p {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      :root { --sidebar-w: 260px; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.open { display: block; }
+      .hamburger { display: flex; }
+      .main { margin-left: 0; }
+      .hero { padding: 64px 28px 40px; }
+      .content { padding: 0 28px 60px; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 64px 20px 36px; }
+      .content { padding: 0 20px 60px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── OVERLAY ─── -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ─── HAMBURGER ─── -->
+<button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Abrir menú">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- ─── SIDEBAR ─── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="label">Recursos</div>
+    <h1>Para Saber <em>Más</em></h1>
+    <p>Digitalización en Hostelería</p>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">Inicio</div>
+    <a class="nav-link active" href="#top">
+      <span class="dot"></span> Presentación
+    </a>
+
+    <div class="nav-group-label">Casos &amp; Videos</div>
+    <a class="nav-link" href="#casos">
+      <span class="dot"></span> Casos de Éxito
+    </a>
+    <a class="nav-link" href="#clips">
+      <span class="dot"></span> Clips de Innovación
+    </a>
+    <a class="nav-link" href="#entrevistas">
+      <span class="dot"></span> Entrevistas
+    </a>
+
+    <div class="nav-group-label">Audio</div>
+    <a class="nav-link" href="#podcasts">
+      <span class="dot"></span> Podcasts
+    </a>
+
+    <div class="nav-group-label">Lecturas</div>
+    <a class="nav-link" href="#libros">
+      <span class="dot"></span> Libros
+    </a>
+    <a class="nav-link" href="#informes">
+      <span class="dot"></span> Informes &amp; Estudios
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    Recursos recopilados para los dossiers y masterclass de digitalización hostelera.
+  </div>
+</aside>
+
+<!-- ─── MAIN ─── -->
+<div class="main" id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Recursos &amp; Referencias</div>
+    <h2>Para Saber <em>Más</em></h2>
+    <p>En esta sección encontrarás enlaces, referencias y documentación para profundizar en el contenido visto en los dossiers y las masterclass sobre digitalización en hostelería.</p>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════════════════════════════════════════════
+         CASOS DE ÉXITO
+    ══════════════════════════════════════════════ -->
+    <section class="section" id="casos">
+      <div class="section-header">
+        <h3>Casos de Éxito</h3>
+        <span class="section-tag">Casos Reales</span>
+      </div>
+
+      <div class="grid grid-2">
+
+        <!-- SevenRooms -->
+        <div class="card">
+          <div class="card-body">
+            <div class="card-label">Plataforma — Reservas &amp; Revenue</div>
+            <h4>SevenRooms — Historias de clientes reales</h4>
+            <p>La plataforma de reservas y floor planning comparte casos de éxito: desde aumento de facturación vía ocupación hasta estrategias de revenue management como la de Darwin Brasserie.</p>
+          </div>
+          <div class="card-footer">
+            <a class="link-btn" href="https://sevenrooms.com/tools-resources/success-stories/" target="_blank" rel="noopener">
+              Ver casos
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Arzábal — video embebido -->
+        <div class="video-card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/pMH6VJlLrGs"
+              title="Gstock + Allsaphi — Arzábal"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-label">Caso de Éxito — Trazabilidad</div>
+            <h4>Gstock + Allsaphi — Producción y trazabilidad en Arzábal</h4>
+            <p>Caso práctico de integración para implementar un proceso robusto de producción y trazabilidad en el restaurante Arzábal.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         CLIPS DE INNOVACIÓN
+    ══════════════════════════════════════════════ -->
+    <section class="section" id="clips">
+      <div class="section-header">
+        <h3>Clips de Innovación</h3>
+        <span class="section-tag">Video</span>
+      </div>
+
+      <div class="grid grid-2">
+
+        <!-- McDonald's -->
+        <div class="video-card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/S-uAsMf1__E"
+              title="McDonald's y la tecnología"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-label">Innovación — Fast Food</div>
+            <h4>McDonald's — Tecnología que transforma un concepto probado</h4>
+            <p>Cómo la tecnología puede cambiar incluso el concepto más consolidado: la cadena de hamburgueserías más grande del mundo.</p>
+          </div>
+        </div>
+
+        <!-- SoundHound AI -->
+        <div class="video-card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/tsxXTB78RUE"
+              title="SoundHound AI en restaurantes"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-label">Inteligencia Artificial — Drive-thru</div>
+            <h4>SoundHound AI — IA en el drive-thru de fast food</h4>
+            <p>Una de las empresas de IA con mayor valor en bolsa ha desarrollado herramientas digitales específicas para restaurantes de fast food en el canal drive-thru.</p>
+          </div>
+        </div>
+
+        <!-- Chipotle robotics -->
+        <div class="video-card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/OYBUF9PNaTs"
+              title="Chipotle y la robótica"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-label">Robótica — Producción</div>
+            <h4>Chipotle — Robótica en la elaboración de productos</h4>
+            <p>La cadena de burritos va más allá de la digitalización convencional y empieza a delegar la elaboración de ciertos productos de su carta a robots.</p>
+          </div>
+        </div>
+
+        <!-- Chipotle Ava Cado -->
+        <div class="video-card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/eVEXrKeXWOg"
+              title="Chipotle Ava Cado chatbot"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-label">IA — Recursos Humanos</div>
+            <h4>Chipotle — Ava Cado: IA para contratación y horarios</h4>
+            <p>Chipotle mejora la contratación y la asignación de horarios con su chatbot de inteligencia artificial, simplificando procesos internos clave de RRHH.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         ENTREVISTAS
+    ══════════════════════════════════════════════ -->
+    <section class="section" id="entrevistas">
+      <div class="section-header">
+        <h3>Entrevistas</h3>
+        <span class="section-tag">Video</span>
+      </div>
+
+      <div class="grid grid-1" style="max-width: 780px;">
+
+        <!-- María Fernández / Innova Corp -->
+        <div class="video-card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/NkkFj16SIEw"
+              title="María Fernández — Innova Corp digitalización F&B"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-label">Entrevista — F&amp;B</div>
+            <h4>María Fernández — Innova Corp y la digitalización en F&amp;B</h4>
+            <p>Cómo Innova Corp, en las ramas de su negocio que tocan Food &amp; Beverage, ha afrontado su proceso de digitalización y los aprendizajes del camino.</p>
+          </div>
+        </div>
+
+        <!-- Marc Conte & Javier Álvarez -->
+        <div class="video-card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/GGCWaaar7l8"
+              title="Marc Conte y Javier Álvarez — food cost"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-label">Entrevista — Food Cost</div>
+            <h4>Marc Conte &amp; Javier Álvarez — Food cost y control de costes</h4>
+            <p>Marc Conte (CEO Umai Group) y Javier Álvarez (Controller Head Grupo Dani García) hablan sobre food cost, herramientas de control e insights muy valiosos del sector.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         PODCASTS
+    ══════════════════════════════════════════════ -->
+    <section class="section" id="podcasts">
+      <div class="section-header">
+        <h3>Podcasts</h3>
+        <span class="section-tag">Audio</span>
+      </div>
+
+      <div class="grid grid-1" style="max-width: 780px;">
+
+        <!-- Nino Redruello — ivoox -->
+        <div class="podcast-card">
+          <div class="podcast-embed">
+            <iframe
+              src="https://www.ivoox.com/player_ej_89961703_4_1.html"
+              title="Nino Redruello — Digitalización en La Ancha"
+              height="200"
+              scrolling="no"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="podcast-info">
+            <div class="podcast-label">Episodio — Hostelería España</div>
+            <h4>Nino Redruello — Digitalización en Grupo La Ancha</h4>
+            <p>Cabeza del Grupo La Ancha habla de digitalización en sus restaurantes: panorama actual, herramientas adoptadas y problemáticas recurrentes de la industria española.</p>
+          </div>
+        </div>
+
+        <!-- Podcast americano — Spotify -->
+        <div class="podcast-card">
+          <div class="podcast-embed">
+            <iframe
+              src="https://open.spotify.com/embed/show/54fojAo7kT3qX0zyKbIi3A?utm_source=generator&theme=0"
+              title="Podcast referencia industria americana"
+              height="232"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy">
+            </iframe>
+          </div>
+          <div class="podcast-info">
+            <div class="podcast-label">Podcast — Mercado Americano</div>
+            <h4>Podcast de referencia — Industria restaurantera en EE.UU.</h4>
+            <p>Uno de los podcasts de referencia en el mercado americano. Revisa la actualidad de la industria con perspectivas de perfiles del sector, tendencias y análisis actualizados.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         LIBROS
+    ══════════════════════════════════════════════ -->
+    <section class="section" id="libros">
+      <div class="section-header">
+        <h3>Libros</h3>
+        <span class="section-tag">Lectura</span>
+      </div>
+
+      <div class="grid grid-1" style="max-width: 680px;">
+
+        <div class="reading-card">
+          <div class="reading-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </div>
+          <div class="reading-body">
+            <div class="reading-label">Libro — Referencia del sector</div>
+            <h4>Delivering the Digital Restaurant</h4>
+            <p>Meredith Sandland &amp; Carl Orsbourn. Uno de los libros que mejor abordan todos los procesos de digitalización en un restaurante, con insights para el análisis de adopción de herramientas digitales. Lectura obligada para cualquier operador.</p>
+            <a class="link-btn" href="https://www.amazon.es/Delivering-Digital-Restaurant-Roadmap-Future/dp/1637553250" target="_blank" rel="noopener">
+              Ver en Amazon
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         INFORMES
+    ══════════════════════════════════════════════ -->
+    <section class="section" id="informes">
+      <div class="section-header">
+        <h3>Informes &amp; Estudios</h3>
+        <span class="section-tag">Datos</span>
+      </div>
+
+      <div class="grid grid-1" style="max-width: 680px;">
+
+        <!-- España -->
+        <div class="reading-card">
+          <div class="reading-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="reading-body">
+            <div class="reading-label">Informe — España 2024</div>
+            <h4>Estado de la digitalización de la hostelería en España 2024</h4>
+            <p>Publicado por Thinktur. Datos actualizados sobre el nivel de adopción digital en el sector hostelero español. Ofrece una radiografía detallada del mercado doméstico.</p>
+            <a class="link-btn" href="https://www.thinktur.org/media/Estudio-Digitalizacion-Hosteleria-Espana-2024_vfinal.pdf" target="_blank" rel="noopener">
+              Descargar PDF
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- EE.UU. -->
+        <div class="reading-card">
+          <div class="reading-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="reading-body">
+            <div class="reading-label">Informe — EE.UU. 2024</div>
+            <h4>Technology Landscape Report 2024 — National Restaurant Association</h4>
+            <p>Estudio del mercado americano que permite contrastar cómo los mercados más desarrollados lideran la adopción de herramientas digitales en restauración. Referencia clave para benchmarking internacional.</p>
+            <a class="link-btn" href="https://go.restaurant.org/rs/078-ZLA-461/images/NatRestAssoc_TechLandscapeReport_2024.pdf" target="_blank" rel="noopener">
+              Descargar PDF
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ─── SCRIPT ─── -->
+<script>
+  // Sidebar toggle (mobile)
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], div[id="top"]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Close sidebar when a nav link is clicked (mobile)
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) closeSidebar();
+    });
+  });
+</script>
+
+</body>
+</html>
